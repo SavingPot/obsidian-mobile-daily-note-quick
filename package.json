@@ -1,0 +1,34 @@
+{
+	"name": "obsidian-mobile-daily-note-button",
+	"version": "1.0.0",
+	"description": "Obsidian plugin: a mobile top bar button that opens today's daily note through the core Daily Notes command.",
+	"main": "main.js",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "node esbuild.config.mjs production",
+		"check": "tsc --noEmit -skipLibCheck",
+		"test": "node -e \"require('fs').mkdirSync('.tmp-test',{recursive:true})\" && node -e \"require('esbuild').buildSync({entryPoints:['tests/integration.test.ts'],outfile:'.tmp-test/integration.test.js',platform:'node',format:'cjs',bundle:true,external:['jsdom'],alias:{obsidian:'./tests/obsidian-stub.ts'}})\" && node .tmp-test/integration.test.js"
+	},
+	"keywords": [
+		"obsidian",
+		"plugin",
+		"daily-notes",
+		"mobile"
+	],
+	"author": "SavingPot",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/SavingPot/obsidian-mobile-daily-note-button.git"
+	},
+	"bugs": {
+		"url": "https://github.com/SavingPot/obsidian-mobile-daily-note-button/issues"
+	},
+	"homepage": "https://github.com/SavingPot/obsidian-mobile-daily-note-button#readme",
+	"devDependencies": {
+		"esbuild": "^0.25.0",
+		"jsdom": "^31.2.0",
+		"obsidian": "latest",
+		"typescript": "^5.4.5"
+	}
+}
