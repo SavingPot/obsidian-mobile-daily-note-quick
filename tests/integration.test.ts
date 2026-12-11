@@ -1,8 +1,8 @@
 import "./setup";
 
 import { MobileNavbarButton } from "../src/navbar";
-import { openTodayDailyNote } from "../src/dailyNote";
-import type { ButtonSettings } from "../src/types";
+import { maybeOpenOnStartup, openTodayDailyNote } from "../src/dailyNote";
+import type { QuickSettings } from "../src/types";
 import type { Strings } from "../src/i18n";
 import { notices } from "obsidian";
 
@@ -66,8 +66,9 @@ function makeApp(dom: ReturnType<typeof buildNavBar>, commandExists = true) {
 	return { app: app as never, executed };
 }
 
-const settings = (patch: Partial<ButtonSettings> = {}): ButtonSettings => ({
+const settings = (patch: Partial<QuickSettings> = {}): QuickSettings => ({
 	enabled: true,
+	openOnStartup: false,
 	position: "left",
 	icon: "calendar-days",
 	...patch,
@@ -134,6 +135,27 @@ async function main(): Promise<void> {
 
 	button.stop();
 	check("stop removes the button", buttonIn(dom.actions) === null);
+
+	console.log("startup action");
+
+	const startupDom = buildNavBar();
+	const startupApp = makeApp(startupDom);
+	maybeOpenOnStartup(
+		startupApp.app,
+		settings({ openOnStartup: false }),
+		strings
+	);
+	check("startup action stays off when disabled", startupApp.executed.length === 0);
+
+	maybeOpenOnStartup(
+		startupApp.app,
+		settings({ openOnStartup: true }),
+		strings
+	);
+	check(
+		"startup action opens today's daily note",
+		startupApp.executed.join(",") === "daily-notes"
+	);
 
 	console.log("missing core plugin");
 

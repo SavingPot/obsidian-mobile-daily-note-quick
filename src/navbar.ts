@@ -3,7 +3,7 @@
 // and re-injected whenever the bar is rebuilt.
 
 import { App, setIcon } from "obsidian";
-import { ButtonSettings, DEFAULT_ICON, isMobileUi } from "./types";
+import { QuickSettings, DEFAULT_ICON, isMobileUi } from "./types";
 import type { Strings } from "./i18n";
 import { openTodayDailyNote } from "./dailyNote";
 
@@ -21,7 +21,7 @@ export class MobileNavbarButton {
 
 	constructor(
 		private readonly app: App,
-		private readonly getSettings: () => ButtonSettings,
+		private readonly getSettings: () => QuickSettings,
 		private readonly getStrings: () => Strings
 	) {}
 
@@ -87,7 +87,7 @@ export class MobileNavbarButton {
 		else actions.prepend(this.buttonEl);
 	}
 
-	private createButton(settings: ButtonSettings): HTMLElement {
+	private createButton(settings: QuickSettings): HTMLElement {
 		const strings = this.getStrings();
 		const wrapper = document.createElement("div");
 		wrapper.className = `mobile-navbar-action ${BUTTON_CLASS} tappable`;

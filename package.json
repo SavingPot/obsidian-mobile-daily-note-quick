@@ -1,7 +1,7 @@
 {
-	"name": "obsidian-mobile-daily-note-button",
-	"version": "1.0.0",
-	"description": "Obsidian plugin: a mobile top bar button that opens today's daily note through the core Daily Notes command.",
+	"name": "obsidian-mobile-daily-note-quick",
+	"version": "1.1.0",
+	"description": "Obsidian plugin: mobile quick entry for today's daily note, with an optional top bar button and an optional open-on-startup action.",
 	"main": "main.js",
 	"scripts": {
 		"dev": "node esbuild.config.mjs",
@@ -19,12 +19,12 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/SavingPot/obsidian-mobile-daily-note-button.git"
+		"url": "git+https://github.com/SavingPot/obsidian-mobile-daily-note-quick.git"
 	},
 	"bugs": {
-		"url": "https://github.com/SavingPot/obsidian-mobile-daily-note-button/issues"
+		"url": "https://github.com/SavingPot/obsidian-mobile-daily-note-quick/issues"
 	},
-	"homepage": "https://github.com/SavingPot/obsidian-mobile-daily-note-button#readme",
+	"homepage": "https://github.com/SavingPot/obsidian-mobile-daily-note-quick#readme",
 	"devDependencies": {
 		"esbuild": "^0.25.0",
 		"jsdom": "^31.2.0",

@@ -1,12 +1,12 @@
 import { Plugin } from "obsidian";
-import { ButtonSettings, DEFAULT_SETTINGS } from "./src/types";
+import { QuickSettings, DEFAULT_SETTINGS, isMobileUi } from "./src/types";
 import { Strings, getStrings } from "./src/i18n";
 import { MobileNavbarButton } from "./src/navbar";
-import { openTodayDailyNote } from "./src/dailyNote";
-import { DailyNoteButtonSettingTab } from "./src/settings";
+import { maybeOpenOnStartup, openTodayDailyNote } from "./src/dailyNote";
+import { DailyNoteQuickSettingTab } from "./src/settings";
 
-export default class DailyNoteButtonPlugin extends Plugin {
-	settings: ButtonSettings = { ...DEFAULT_SETTINGS };
+export default class DailyNoteQuickPlugin extends Plugin {
+	settings: QuickSettings = { ...DEFAULT_SETTINGS };
 	strings: Strings = getStrings();
 
 	private navbarButton!: MobileNavbarButton;
@@ -28,10 +28,14 @@ export default class DailyNoteButtonPlugin extends Plugin {
 			callback: () => openTodayDailyNote(this.app, this.strings),
 		});
 
-		this.addSettingTab(new DailyNoteButtonSettingTab(this.app, this));
+		this.addSettingTab(new DailyNoteQuickSettingTab(this.app, this));
 
-		// The mobile top bar only exists once the workspace has been built.
-		this.app.workspace.onLayoutReady(() => this.navbarButton.start());
+		// The mobile top bar only exists once the workspace has been built, and
+		// the startup action has to run after Obsidian restored its layout.
+		this.app.workspace.onLayoutReady(() => {
+			this.navbarButton.start();
+			if (isMobileUi()) maybeOpenOnStartup(this.app, this.settings, this.strings);
+		});
 	}
 
 	onunload(): void {

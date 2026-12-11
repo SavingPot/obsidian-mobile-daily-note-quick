@@ -1,11 +1,13 @@
 // Daily-note entry point.
 //
-// Nothing is reimplemented here: the button just runs the core "Daily notes"
-// plugin's own command, which is the same code path its ribbon icon uses. That
-// keeps folder / date format / template settings in sync automatically.
+// Nothing is reimplemented here: the button and the startup action just run the
+// core "Daily notes" plugin's own command, which is the same code path its
+// ribbon icon uses. That keeps folder / date format / template settings in
+// sync automatically.
 
 import { App, Notice } from "obsidian";
 import type { Strings } from "./i18n";
+import type { QuickSettings } from "./types";
 
 /** Command id registered by the core "Daily notes" plugin. */
 export const DAILY_NOTES_COMMAND = "daily-notes";
@@ -24,4 +26,10 @@ export function openTodayDailyNote(app: App, strings: Strings): void {
 	if (!commands?.executeCommandById) return;
 	const executed = commands.executeCommandById(DAILY_NOTES_COMMAND);
 	if (!executed) new Notice(strings.noticeCoreDisabled);
+}
+
+/** Runs the daily-note command once at startup when the user enabled it. */
+export function maybeOpenOnStartup(app: App, settings: QuickSettings, strings: Strings): void {
+	if (!settings.openOnStartup) return;
+	openTodayDailyNote(app, strings);
 }

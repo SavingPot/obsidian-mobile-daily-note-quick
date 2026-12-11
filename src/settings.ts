@@ -1,9 +1,9 @@
 import { App, PluginSettingTab, Setting } from "obsidian";
-import type DailyNoteButtonPlugin from "../main";
+import type DailyNoteQuickPlugin from "../main";
 import type { ButtonPosition } from "./types";
 
-export class DailyNoteButtonSettingTab extends PluginSettingTab {
-	constructor(app: App, private readonly plugin: DailyNoteButtonPlugin) {
+export class DailyNoteQuickSettingTab extends PluginSettingTab {
+	constructor(app: App, private readonly plugin: DailyNoteQuickPlugin) {
 		super(app, plugin);
 	}
 
@@ -22,6 +22,16 @@ export class DailyNoteButtonSettingTab extends PluginSettingTab {
 					this.plugin.settings.enabled = value;
 					await this.plugin.saveSettings();
 					this.plugin.refreshButton();
+				})
+			);
+
+		new Setting(containerEl)
+			.setName(s.settingsStartupName)
+			.setDesc(s.settingsStartupDesc)
+			.addToggle((toggle) =>
+				toggle.setValue(this.plugin.settings.openOnStartup).onChange(async (value) => {
+					this.plugin.settings.openOnStartup = value;
+					await this.plugin.saveSettings();
 				})
 			);
 

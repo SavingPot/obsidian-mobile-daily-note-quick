@@ -1,9 +1,9 @@
 {
-	"id": "mobile-daily-note-button",
-	"name": "Mobile Daily Note Button",
-	"version": "1.0.0",
+	"id": "mobile-daily-note-quick",
+	"name": "Mobile Daily Note Quick",
+	"version": "1.1.0",
 	"minAppVersion": "1.4.0",
-	"description": "Add a button to the mobile top bar that opens today's daily note, using the core Daily Notes command.",
+	"description": "Mobile quick entry for today's daily note: an optional top bar button and an optional open-on-startup action, both using the core Daily Notes command.",
 	"author": "SavingPot",
 	"authorUrl": "https://github.com/SavingPot",
 	"isDesktopOnly": false

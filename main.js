@@ -19,7 +19,7 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 // main.ts
 var main_exports = {};
 __export(main_exports, {
-  default: () => DailyNoteButtonPlugin
+  default: () => DailyNoteQuickPlugin
 });
 module.exports = __toCommonJS(main_exports);
 var import_obsidian6 = require("obsidian");
@@ -29,6 +29,7 @@ var import_obsidian = require("obsidian");
 var DEFAULT_ICON = "calendar-days";
 var DEFAULT_SETTINGS = {
   enabled: true,
+  openOnStartup: false,
   position: "left",
   icon: DEFAULT_ICON
 };
@@ -42,31 +43,35 @@ var zh = {
   commandOpenToday: "打开今日日记",
   buttonTooltip: "打开今日日记",
   noticeCoreDisabled: "未找到「日记」命令。请先在「设置 → 核心插件」里启用「日记」。",
-  settingsTitle: "手机端今日日记按钮",
-  settingsEnabledName: "显示按钮",
-  settingsEnabledDesc: "在手机端顶栏显示「打开今日日记」按钮。",
+  settingsTitle: "手机端今日日记快捷入口",
+  settingsEnabledName: "显示顶栏按钮",
+  settingsEnabledDesc: "在手机端顶栏显示「打开今日日记」按钮。关掉后这两个功能互不影响，仍然可以用启动时自动打开或命令。",
+  settingsStartupName: "启动时自动打开今日日记",
+  settingsStartupDesc: "每次打开 Obsidian（手机端）自动执行一次「打开今日日记」，会覆盖上次停留的标签页。",
   settingsPositionName: "按钮位置",
   settingsPositionDesc: "按钮放在顶栏按钮组的哪一侧。",
   positionLeft: "最左侧",
   positionRight: "最右侧",
   settingsIconName: "图标",
   settingsIconDesc: "Lucide 图标 ID，例如 calendar-days、calendar、notebook-pen。留空则使用 calendar-days。",
-  settingsDesktopHint: "这个按钮只在手机端（含平板）出现，桌面端由核心「日记」插件自带的日历图标负责。"
+  settingsDesktopHint: "以上功能只在手机端（含平板）生效，桌面端由核心「日记」插件自带的日历图标负责。"
 };
 var en = {
   commandOpenToday: "Open today's daily note",
   buttonTooltip: "Open today's daily note",
   noticeCoreDisabled: 'The "Daily notes" command was not found. Enable the core "Daily notes" plugin under Settings > Core plugins.',
-  settingsTitle: "Mobile daily note button",
-  settingsEnabledName: "Show the button",
-  settingsEnabledDesc: `Show an "Open today's daily note" button in the mobile top bar.`,
+  settingsTitle: "Mobile daily note quick action",
+  settingsEnabledName: "Show the top bar button",
+  settingsEnabledDesc: `Show an "Open today's daily note" button in the mobile top bar. Both features are independent, so the startup action and the command keep working when this is off.`,
+  settingsStartupName: "Open today's daily note on startup",
+  settingsStartupDesc: `Runs "Open today's daily note" once every time Obsidian starts on mobile. It replaces the tab that would otherwise be restored.`,
   settingsPositionName: "Button position",
   settingsPositionDesc: "Which side of the top bar button group the button goes to.",
   positionLeft: "Far left",
   positionRight: "Far right",
   settingsIconName: "Icon",
   settingsIconDesc: "Lucide icon id, e.g. calendar-days, calendar, notebook-pen. Leave empty to use calendar-days.",
-  settingsDesktopHint: "The button only appears on mobile (phones and tablets); on desktop the core Daily notes plugin already provides a calendar icon."
+  settingsDesktopHint: "Everything above only applies on mobile (phones and tablets); on desktop the core Daily notes plugin already provides a calendar icon."
 };
 function detectLang() {
   const locale = (import_obsidian2.moment.locale() || "en").toLowerCase();
@@ -87,6 +92,10 @@ function openTodayDailyNote(app, strings) {
   if (!(commands == null ? void 0 : commands.executeCommandById)) return;
   const executed = commands.executeCommandById(DAILY_NOTES_COMMAND);
   if (!executed) new import_obsidian3.Notice(strings.noticeCoreDisabled);
+}
+function maybeOpenOnStartup(app, settings, strings) {
+  if (!settings.openOnStartup) return;
+  openTodayDailyNote(app, strings);
 }
 
 // src/navbar.ts
@@ -200,7 +209,7 @@ var MobileNavbarButton = class {
 
 // src/settings.ts
 var import_obsidian5 = require("obsidian");
-var DailyNoteButtonSettingTab = class extends import_obsidian5.PluginSettingTab {
+var DailyNoteQuickSettingTab = class extends import_obsidian5.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
@@ -215,6 +224,12 @@ var DailyNoteButtonSettingTab = class extends import_obsidian5.PluginSettingTab 
         this.plugin.settings.enabled = value;
         await this.plugin.saveSettings();
         this.plugin.refreshButton();
+      })
+    );
+    new import_obsidian5.Setting(containerEl).setName(s.settingsStartupName).setDesc(s.settingsStartupDesc).addToggle(
+      (toggle) => toggle.setValue(this.plugin.settings.openOnStartup).onChange(async (value) => {
+        this.plugin.settings.openOnStartup = value;
+        await this.plugin.saveSettings();
       })
     );
     new import_obsidian5.Setting(containerEl).setName(s.settingsPositionName).setDesc(s.settingsPositionDesc).addDropdown(
@@ -236,7 +251,7 @@ var DailyNoteButtonSettingTab = class extends import_obsidian5.PluginSettingTab 
 };
 
 // main.ts
-var DailyNoteButtonPlugin = class extends import_obsidian6.Plugin {
+var DailyNoteQuickPlugin = class extends import_obsidian6.Plugin {
   constructor() {
     super(...arguments);
     this.settings = { ...DEFAULT_SETTINGS };
@@ -254,8 +269,11 @@ var DailyNoteButtonPlugin = class extends import_obsidian6.Plugin {
       name: this.strings.commandOpenToday,
       callback: () => openTodayDailyNote(this.app, this.strings)
     });
-    this.addSettingTab(new DailyNoteButtonSettingTab(this.app, this));
-    this.app.workspace.onLayoutReady(() => this.navbarButton.start());
+    this.addSettingTab(new DailyNoteQuickSettingTab(this.app, this));
+    this.app.workspace.onLayoutReady(() => {
+      this.navbarButton.start();
+      if (isMobileUi()) maybeOpenOnStartup(this.app, this.settings, this.strings);
+    });
   }
   onunload() {
     this.navbarButton.stop();
