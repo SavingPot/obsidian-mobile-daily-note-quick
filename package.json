@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-mobile-daily-note-quick",
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"description": "Obsidian plugin: mobile quick entry for today's daily note, with an optional top bar button and an optional open-on-startup action.",
 	"main": "main.js",
 	"scripts": {

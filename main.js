@@ -256,9 +256,11 @@ var DailyNoteQuickPlugin = class extends import_obsidian6.Plugin {
     super(...arguments);
     this.settings = { ...DEFAULT_SETTINGS };
     this.strings = getStrings();
+    this.navbarButton = null;
   }
   async onload() {
     await this.loadSettings();
+    if (!isMobileUi()) return;
     this.navbarButton = new MobileNavbarButton(
       this.app,
       () => this.settings,
@@ -271,16 +273,20 @@ var DailyNoteQuickPlugin = class extends import_obsidian6.Plugin {
     });
     this.addSettingTab(new DailyNoteQuickSettingTab(this.app, this));
     this.app.workspace.onLayoutReady(() => {
-      this.navbarButton.start();
-      if (isMobileUi()) maybeOpenOnStartup(this.app, this.settings, this.strings);
+      var _a;
+      (_a = this.navbarButton) == null ? void 0 : _a.start();
+      maybeOpenOnStartup(this.app, this.settings, this.strings);
     });
   }
   onunload() {
-    this.navbarButton.stop();
+    var _a;
+    (_a = this.navbarButton) == null ? void 0 : _a.stop();
+    this.navbarButton = null;
   }
   /** Re-injects the button after a settings change. */
   refreshButton() {
-    this.navbarButton.refresh();
+    var _a;
+    (_a = this.navbarButton) == null ? void 0 : _a.refresh();
   }
   async loadSettings() {
     this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
