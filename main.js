@@ -28,8 +28,8 @@ var import_obsidian6 = require("obsidian");
 var import_obsidian = require("obsidian");
 var DEFAULT_ICON = "calendar-days";
 var DEFAULT_SETTINGS = {
-  enabled: true,
-  openOnStartup: false,
+  enabled: false,
+  openOnStartup: true,
   position: "left",
   icon: DEFAULT_ICON
 };

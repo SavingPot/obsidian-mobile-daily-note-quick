@@ -17,8 +17,8 @@ export interface QuickSettings {
 export const DEFAULT_ICON = "calendar-days";
 
 export const DEFAULT_SETTINGS: QuickSettings = {
-	enabled: true,
-	openOnStartup: false,
+	enabled: false,
+	openOnStartup: true,
 	position: "left",
 	icon: DEFAULT_ICON,
 };
